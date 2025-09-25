@@ -4,7 +4,6 @@ export interface AvailableTableResponse {
   capacity: number;
 }
 
-// If you want to define and export a type for Date as string:
 export interface AvailableTableRequest {
   date: string;
   time: string;

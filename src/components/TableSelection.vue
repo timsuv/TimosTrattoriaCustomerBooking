@@ -11,7 +11,7 @@
       </div>
     </div>
 
-    <div v-else-if="error" class="bg-white borrder-gray-200 rounded-lg p-8 shadow-sm">
+    <div v-else-if="error" class="bg-white border-gray-200 rounded-lg p-8 shadow-sm">
       <div class="text-center">
         <div class="text-6xl mb-4">⚠️</div>
         <p class="text-red-600 mb-4">{{ error }}</p>

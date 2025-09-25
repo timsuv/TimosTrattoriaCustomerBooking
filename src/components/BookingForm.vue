@@ -118,7 +118,7 @@
               ]"
             >
               <template v-if="isSubmitting">
-                <!-- Spinner -->
+                <!-- spinner -->
                 <div
                   class="inline-block animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"
                 ></div>
@@ -132,7 +132,7 @@
           </div>
         </div>
 
-        <!-- Success Message -->
+        <!-- success message -->
         <div
           v-if="currentStep === 4"
           class="bg-white border border-gray-200 rounded-lg p-8 shadow-sm text-center"
@@ -176,7 +176,7 @@ import CustomerInfo from "./CustomerInfo.vue";
 import SelectDateTime from "./SelectDateTime.vue";
 import TableSelection from "./TableSelection.vue";
 
-// Reactive data
+
 const currentStep = ref(0);
 const isSubmitting = ref(false);
 const availableTables = ref<AvailableTableResponse[]>([]);
@@ -198,7 +198,6 @@ const bookingData = reactive<BookingData>({
   selectedTable: undefined,
 });
 
-// Methods
 const nextStep = () => {
   if (currentStep.value < steps.length - 1) {
     currentStep.value++;
@@ -214,6 +213,11 @@ const previousStep = () => {
 const loadAvailableTables = async () => {
   tablesLoading.value = true;
   tablesError.value = null;
+  availableTables.value = [];
+
+  if (currentStep.value !== 2) {
+    nextStep();
+  }
 
   try {
     const request: AvailableTableRequest = {
@@ -223,7 +227,6 @@ const loadAvailableTables = async () => {
     };
 
     availableTables.value = await bookingApi.getAvailableTables(request);
-    nextStep();
   } catch (error) {
     console.error("Error loading available tables:", error);
     tablesError.value = "Failed to load available tables. Please try again.";

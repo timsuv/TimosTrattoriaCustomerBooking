@@ -33,8 +33,8 @@
         <p v-if="phoneError" class="text-red-600 text-sm mt-1">{{ phoneError }}</p>
       </div>
       <div class="space-y-2">
-        <lable for="email" class="block text-sm font-semibold text-gray-700">
-          <i class="bi bi-envelope mr-2"></i>Email *</lable
+        <label for="email" class="block text-sm font-semibold text-gray-700">
+          <i class="bi bi-envelope mr-2"></i>Email *</label
         >
         <input
           id="email"
